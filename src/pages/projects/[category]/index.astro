@@ -1,0 +1,13 @@
+---
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const categories = await getCollection('categories');
+  return categories.map((c) => ({
+    params: { category: c.id },
+    props: { category: c },
+  }));
+}
+
+const { category } = Astro.props;
+---
